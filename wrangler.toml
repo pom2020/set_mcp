@@ -1,0 +1,16 @@
+name = "set-mcp-server"
+main = "src/index.ts"
+compatibility_date = "2024-12-18"
+compatibility_flags = ["nodejs_compat"]
+
+[durable_objects]
+bindings = [
+  { name = "MCP_OBJECT", class_name = "SetMCP" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SetMCP"]
+
+[observability]
+enabled = true
